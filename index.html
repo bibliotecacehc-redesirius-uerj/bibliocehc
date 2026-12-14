@@ -16,20 +16,20 @@
     --paper-dark:#ececec;
     --card:#ffffff;
     --ochre:#a966b5;
-    --ochre-deep:#9956a5;
+    --ochre-deep:#8a4a97;
     --green:#633878;
     --line: rgba(110,33,123,0.18);
     --radius: 2px;
     --maxw: 1080px;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
   body{
     margin:0;
     background:var(--paper);
     color:var(--ink);
     font-family:'IBM Plex Sans', sans-serif;
-    font-size:16px;
+    font-size:1rem;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
@@ -63,7 +63,7 @@
   }
   .brand-mark{
     font-family:'IBM Plex Mono', monospace;
-    font-size:11px; letter-spacing:.06em;
+    font-size:.75rem; letter-spacing:.06em;
     color:var(--ochre-deep);
     border:1px solid var(--ochre-deep);
     padding:3px 6px;
@@ -87,7 +87,7 @@
   nav.primary a:hover{background:var(--paper-dark); color:var(--ink);}
   .menu-btn{
     display:none;
-    background:none; border:1px solid var(--line); border-radius:var(--radius);
+    background:none; border:1px solid var(--ink); border-radius:var(--radius);
     padding:8px 10px; cursor:pointer;
   }
   .menu-btn span, .menu-btn span::before, .menu-btn span::after{
@@ -142,7 +142,7 @@
     gap:22px;
   }
   .fact dt{
-    font-family:'IBM Plex Mono', monospace; font-size:.72rem; color:var(--ochre-deep);
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:var(--ochre-deep);
     letter-spacing:.03em; margin-bottom:5px;
   }
   .fact dd{margin:0; font-size:.94rem; color:var(--ink);}
@@ -227,7 +227,7 @@
   .btn-outline:hover{background:var(--paper-dark);}
   .stack-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
   .cadastro-reqs{margin-top:0;}
-  .cadastro-reqs h4{font-size:.92rem; margin-bottom:6px; color:var(--green);}
+  .cadastro-reqs h3{font-size:.92rem; margin-bottom:6px; color:var(--green);}
   .cadastro-reqs ul{margin:0 0 16px; padding-left:1.1em; font-size:.88rem;}
   .cadastro-reqs li{margin-bottom:3px;}
   .cadastro-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
@@ -239,7 +239,7 @@
     padding:22px 20px; display:flex; flex-direction:column; gap:10px;
   }
   .template-format{
-    font-family:'IBM Plex Mono', monospace; font-size:.72rem; color:var(--ochre-deep);
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:var(--ochre-deep);
     border:1px solid var(--line); border-radius:var(--radius);
     padding:2px 7px; align-self:flex-start;
   }
@@ -258,7 +258,7 @@
   }
   .team-card.chief{border-top:2px solid var(--green);}
   .team-role{
-    font-family:'IBM Plex Mono', monospace; font-size:.7rem; color:var(--ochre-deep);
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:var(--ochre-deep);
     display:block; margin-bottom:4px;
   }
   .team-card.chief .team-role{color:var(--green);}
@@ -272,7 +272,7 @@
   .map-frame iframe{width:100%; height:100%; border:0; filter:grayscale(0.15);}
   dl.contact-list{margin:0;}
   dl.contact-list dt{
-    font-family:'IBM Plex Mono', monospace; font-size:.74rem; color:var(--ochre-deep);
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem; color:var(--ochre-deep);
     margin-top:18px; margin-bottom:4px;
   }
   dl.contact-list dt:first-child{margin-top:0;}
@@ -292,7 +292,7 @@
   }
   footer a{text-decoration:none; color:var(--paper);}
   footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; align-items:center;}
-  footer .foot-note{font-size:.82rem; color:#d594e0;}
+  footer .foot-note{font-size:.82rem; color:#e6b6ee;}
   footer .foot-links{display:flex; gap:18px; font-size:.86rem;}
   footer .foot-links a{border-bottom:1px solid rgba(253,254,255,0.35);}
   footer .foot-links a:hover{border-color:var(--paper);}
@@ -325,10 +325,32 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
+    *, *::before, *::after{transition:none !important; animation:none !important;}
   }
+
+  /* ---------- Acessibilidade ---------- */
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:absolute; left:12px; top:-80px; z-index:200;
+    background:var(--ink); color:var(--paper);
+    padding:12px 18px; border-radius:var(--radius);
+    font-size:.95rem; text-decoration:none;
+  }
+  .skip-link:focus{top:12px;}
+  main:focus{outline:none;}
+  /* links dentro de textos: sublinhados (não dependem só da cor) */
+  main p a, main li a, main dd a, footer .foot-note a{
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  main .btn, main .social-row a{text-decoration:none;}
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#topo">Pular para o conteúdo</a>
 
 <!-- VLibras: tradutor para Libras (Governo Federal) -->
 <div vw class="enabled">
@@ -345,8 +367,8 @@
       <span class="brand-mark">CEH/C</span>
       <span class="brand-name">Biblioteca CEH/C</span>
     </a>
-    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" id="menuBtn"><span></span></button>
-    <nav class="primary" id="primaryNav">
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="primaryNav" id="menuBtn"><span></span></button>
+    <nav class="primary" id="primaryNav" aria-label="Navegação principal">
       <a href="#sobre">A biblioteca</a>
       <a href="#acervo">Acervo</a>
       <a href="#servicos">Serviços</a>
@@ -359,16 +381,16 @@
   </div>
 </header>
 
-<main id="topo">
+<main id="topo" tabindex="-1">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-titulo">
     <div class="wrap">
       <div class="catalog-card">
         <div class="card-top">
           <div>
             <div class="eyebrow">Rede Sirius — Sistema de Bibliotecas da UERJ</div>
-            <h1 class="hero-title">Biblioteca CEH/C<br>Prof. Paulo Christiano Mainhard</h1>
+            <h1 class="hero-title" id="hero-titulo">Biblioteca CEH/C<br>Prof. Paulo Christiano Mainhard</h1>
             <p class="hero-sub">A biblioteca da Faculdade de Educação da Baixada Fluminense (FEBF), com acervo dedicado a Educação, Matemática, Geografia, História e Cinema/Audiovisual, aberta à comunidade acadêmica e ao público em geral.</p>
           </div>
           <div class="call-number">
@@ -396,11 +418,11 @@
   </section>
 
   <!-- SOBRE -->
-  <section id="sobre">
+  <section id="sobre" aria-labelledby="sobre-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">01</span>
-        <h2>A biblioteca</h2>
+        <span class="section-num" aria-hidden="true">01</span>
+        <h2 id="sobre-titulo">A biblioteca</h2>
       </div>
       <p class="lede">A Biblioteca CEH/C leva o nome do professor Paulo Christiano Mainhard e funciona dentro da FEBF — Faculdade de Educação da Baixada Fluminense, em Duque de Caxias. Integra a Rede Sirius, o sistema de bibliotecas da Universidade do Estado do Rio de Janeiro, e atende prioritariamente aos cursos de graduação e pós-graduação oferecidos pela FEBF, sem deixar de estar aberta à comunidade acadêmica da UERJ e ao público em geral.</p>
       <p class="lede" style="margin-top:14px;">Mais do que um acervo, a biblioteca é um espaço de estudo e convivência: reúne salas individuais e coletivas, sala multimídia, auditório e uma varanda aberta para leitura, com wi-fi, ar-condicionado e computadores disponíveis para consulta e trabalho.</p>
@@ -410,16 +432,24 @@
         <div class="space-item">Ar condicionado</div>
         <div class="space-item">Micro para consulta</div>
         <div class="space-item">Micro para trabalho</div>
-       </div>
+        <div class="space-item">Notebook para trabalho</div>
+        <div class="space-item">Sala coletiva interna</div>
+        <div class="space-item">Sala coletiva externa</div>
+        <div class="space-item">Sala individual interna</div>
+        <div class="space-item">Sala individual externa</div>
+        <div class="space-item">Sala multimídia</div>
+        <div class="space-item">Auditório</div>
+        <div class="space-item">Varanda aberta</div>
+      </div>
     </div>
   </section>
 
   <!-- ACERVO POR ÁREA -->
-  <section id="acervo">
+  <section id="acervo" aria-labelledby="acervo-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">02</span>
-        <h2>Áreas do acervo</h2>
+        <span class="section-num" aria-hidden="true">02</span>
+        <h2 id="acervo-titulo">Áreas do acervo</h2>
       </div>
       <p class="lede">A cobertura temática da biblioteca segue cinco grandes áreas, identificadas aqui pela classificação decimal correspondente.</p>
       <div class="drawers" style="margin-top:28px;">
@@ -465,10 +495,10 @@
         <div>
           <div class="col-title">Para consultar remotamente</div>
           <ul class="list-plain">
-            <li><a href="http://catalogo-redesirius.uerj.br/sophia_web/index.html" target="_blank" rel="noopener">Catálogo on-line da Rede Sirius</a></li>
-            <li><a href="https://www.bdtd.uerj.br:8443/" target="_blank" rel="noopener">BDTD/UERJ — teses e dissertações</a></li>
-            <li><a href="https://www.periodicos.capes.gov.br" target="_blank" rel="noopener">Portal de Periódicos CAPES</a></li>
-            <li><a href="https://www.rsirius.uerj.br/acervos/ebooks-bases" target="_blank" rel="noopener">E-books e bases de dados</a></li>
+            <li><a href="http://catalogo-redesirius.uerj.br/sophia_web/index.html" target="_blank" rel="noopener">Catálogo on-line da Rede Sirius<span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.bdtd.uerj.br:8443/" target="_blank" rel="noopener">BDTD/UERJ — teses e dissertações<span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.periodicos.capes.gov.br" target="_blank" rel="noopener">Portal de Periódicos CAPES<span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.rsirius.uerj.br/acervos/ebooks-bases" target="_blank" rel="noopener">E-books e bases de dados<span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </div>
       </div>
@@ -476,11 +506,11 @@
   </section>
 
   <!-- SERVIÇOS -->
-  <section id="servicos">
+  <section id="servicos" aria-labelledby="servicos-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">03</span>
-        <h2>Serviços</h2>
+        <span class="section-num" aria-hidden="true">03</span>
+        <h2 id="servicos-titulo">Serviços</h2>
       </div>
       <div class="two-col">
         <div>
@@ -499,7 +529,7 @@
             <li>Orientação ao usuário</li>
             <li>Normalização de trabalhos acadêmicos</li>
             <li>Busca bibliográfica</li>
-            <li><a href="https://www.rsirius.uerj.br/servicos/elaboracao_ficha" target="_blank" rel="noopener">Catalogação na fonte / ficha catalográfica</a></li>
+            <li><a href="https://www.rsirius.uerj.br/servicos/elaboracao_ficha" target="_blank" rel="noopener">Catalogação na fonte / ficha catalográfica<span class="sr-only"> (abre em nova aba)</span></a></li>
             <li>Acesso local e remoto ao Portal de Periódicos CAPES*</li>
           </ul>
         </div>
@@ -509,11 +539,11 @@
   </section>
 
   <!-- TCC -->
-  <section id="tcc">
+  <section id="tcc" aria-labelledby="tcc-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">04</span>
-        <h2>TCC &amp; monografias</h2>
+        <span class="section-num" aria-hidden="true">04</span>
+        <h2 id="tcc-titulo">TCC &amp; monografias</h2>
       </div>
       <p class="lede">Envie seu TCC para o repositório digital</p>
       <p class="lede" style="margin-top:10px;">Trabalhos de conclusão de curso da FEBF podem ser incorporados ao repositório da Rede Sirius, ampliando seu alcance acadêmico. Para isso, envie:</p>
@@ -524,18 +554,18 @@
       </ol>
       <p class="lede">para <a href="mailto:bibliocehc@gmail.com" style="text-decoration:underline;">bibliocehc@gmail.com</a>.</p>
       <div class="stack-links" style="margin-top:18px;">
-        <a class="btn" href="https://www.rsirius.uerj.br/servicos/elaboracao_ficha" target="_blank" rel="noopener">Gerar ficha catalográfica</a>
-        <a class="btn btn-outline" href="http://bibliotecacehcuerj.blogspot.com/p/manual-de-monografias.html" target="_blank" rel="noopener">Manual de monografias</a>
+        <a class="btn" href="https://www.rsirius.uerj.br/servicos/elaboracao_ficha" target="_blank" rel="noopener">Gerar ficha catalográfica<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="btn btn-outline" href="http://bibliotecacehcuerj.blogspot.com/p/manual-de-monografias.html" target="_blank" rel="noopener">Manual de monografias<span class="sr-only"> (abre em nova aba)</span></a>
       </div>
     </div>
   </section>
 
   <!-- MODELOS -->
-  <section id="modelos">
+  <section id="modelos" aria-labelledby="modelos-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">05</span>
-        <h2>Modelos para TCC, teses e dissertações</h2>
+        <span class="section-num" aria-hidden="true">05</span>
+        <h2 id="modelos-titulo">Modelos para TCC, teses e dissertações</h2>
       </div>
       <p class="lede">Modelos oficiais da FEBF, prontos para editar: já trazem capa, folha de rosto, ficha catalográfica e demais elementos pré-textuais no padrão exigido, além de orientações de formatação ABNT.</p>
       <div class="template-grid" style="margin-top:28px;">
@@ -543,19 +573,19 @@
           <span class="template-format">.docx</span>
           <h3>Modelo para TCC</h3>
           <p>Para trabalhos de conclusão de curso de graduação: capa, folha de rosto, ficha catalográfica, folha de aprovação, dedicatória, agradecimentos, resumo/abstract, lista de abreviaturas e sumário já formatados.</p>
-          <a class="btn" href="Modelo_para_TCC_FEBF.docx" download>Baixar modelo</a>
+          <a class="btn" href="Modelo_para_TCC_FEBF.docx" download>Baixar modelo<span class="sr-only"> para TCC (formato .docx)</span></a>
         </div>
         <div class="template-card">
           <span class="template-format">.doc</span>
           <h3>Pré-textuais — Dissertação</h3>
           <p>Elementos pré-textuais para dissertações do Programa de Pós-Graduação em Educação, Cultura e Comunicação em Periferias Urbanas: capa, folha de rosto, ficha catalográfica, folha de aprovação, dedicatória e agradecimentos.</p>
-          <a class="btn" href="Modelo_pre-textuais_Dissertacao_FEBF.doc" download>Baixar modelo</a>
+          <a class="btn" href="Modelo_pre-textuais_Dissertacao_FEBF.doc" download>Baixar modelo<span class="sr-only"> de elementos pré-textuais da dissertação (formato .doc)</span></a>
         </div>
         <div class="template-card">
           <span class="template-format">.doc</span>
           <h3>Modelo completo — Dissertação</h3>
           <p>Estrutura completa da dissertação de mestrado, da capa aos anexos, com orientações de formatação ABNT para introdução, capítulos, conclusão, referências, apêndices e anexos.</p>
-          <a class="btn" href="Modelo_completo_Dissertacao_FEBF.doc" download>Baixar modelo</a>
+          <a class="btn" href="Modelo_completo_Dissertacao_FEBF.doc" download>Baixar modelo<span class="sr-only"> completo da dissertação (formato .doc)</span></a>
         </div>
       </div>
       <p style="margin-top:18px; font-size:.85rem; color:var(--ink-soft);">Dúvidas sobre formatação podem ser esclarecidas diretamente com a equipe da biblioteca — veja os contatos ao final da página.</p>
@@ -563,16 +593,16 @@
   </section>
 
   <!-- CADASTRO -->
-  <section id="cadastro">
+  <section id="cadastro" aria-labelledby="cadastro-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">06</span>
-        <h2>Cadastro</h2>
+        <span class="section-num" aria-hidden="true">06</span>
+        <h2 id="cadastro-titulo">Cadastro</h2>
       </div>
       <p class="lede">Qualquer pessoa com vínculo comprovado à UERJ pode se inscrever na Rede Sirius. Depois do cadastro on-line, é preciso validar presencialmente com os documentos abaixo.</p>
       <div class="cadastro-grid" style="margin-top:26px;">
         <div class="cadastro-reqs">
-          <h4>Graduação</h4>
+          <h3>Graduação</h3>
           <ul>
             <li>Identidade (original)</li>
             <li>Comprovante de residência recente</li>
@@ -580,7 +610,7 @@
           </ul>
         </div>
         <div class="cadastro-reqs">
-          <h4>Pós-graduação</h4>
+          <h3>Pós-graduação</h3>
           <ul>
             <li>Identidade (original)</li>
             <li>Comprovante de residência recente</li>
@@ -588,23 +618,23 @@
           </ul>
         </div>
         <div class="cadastro-reqs">
-          <h4>Servidores</h4>
+          <h3>Servidores</h3>
           <ul>
             <li>Comprovante de residência recente</li>
             <li>Contracheque recente ou declaração da unidade</li>
           </ul>
         </div>
       </div>
-      <a class="btn" style="margin-top:8px;" href="https://www.sirius.uerj.br/inscricaoonline/inscricao_online.php" target="_blank" rel="noopener">Fazer cadastro on-line</a>
+      <a class="btn" style="margin-top:8px;" href="https://www.rsirius.uerj.br/novo/index.php/inscreva-se" target="_blank" rel="noopener">Fazer cadastro on-line<span class="sr-only"> (abre em nova aba)</span></a>
     </div>
   </section>
 
   <!-- EQUIPE -->
-  <section id="equipe">
+  <section id="equipe" aria-labelledby="equipe-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">07</span>
-        <h2>Equipe</h2>
+        <span class="section-num" aria-hidden="true">07</span>
+        <h2 id="equipe-titulo">Equipe</h2>
       </div>
       <div class="team-grid">
         <div class="team-card chief">
@@ -640,11 +670,11 @@
   </section>
 
   <!-- LOCALIZAÇÃO / CONTATO -->
-  <section id="contato">
+  <section id="contato" aria-labelledby="contato-titulo">
     <div class="wrap">
       <div class="section-head">
-        <span class="section-num">08</span>
-        <h2>Localização &amp; contato</h2>
+        <span class="section-num" aria-hidden="true">08</span>
+        <h2 id="contato-titulo">Localização &amp; contato</h2>
       </div>
       <div class="loc-grid">
         <div>
@@ -656,7 +686,7 @@
               title="Mapa de localização da Biblioteca CEH/C, na FEBF/UERJ">
             </iframe>
           </div>
-          <a class="btn btn-outline" style="margin-top:12px; display:inline-block;" href="https://www.google.com/maps/place/Faculdade+de+Educa%C3%A7%C3%A3o+da+Baixada+Fluminense/@-22.7752689,-43.2965864,17z" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-outline" style="margin-top:12px; display:inline-block;" href="https://www.google.com/maps/place/Faculdade+de+Educa%C3%A7%C3%A3o+da+Baixada+Fluminense/@-22.7752689,-43.2965864,17z" target="_blank" rel="noopener">Abrir no Google Maps<span class="sr-only"> (abre em nova aba)</span></a>
         </div>
         <div>
           <dl class="contact-list">
@@ -674,10 +704,10 @@
             <dd>Segunda a sexta-feira, das 9h às 20h<br>Fechada aos sábados, domingos e feriados</dd>
           </dl>
           <div class="social-row">
-            <a href="https://www.instagram.com/bibliotecacehcuerj/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.facebook.com/bibliotecacehcuerj/" target="_blank" rel="noopener">Facebook</a>
-            <a href="http://bibliotecacehcuerj.blogspot.com/" target="_blank" rel="noopener">Blog</a>
-            <a href="https://twitter.com/bibliotecacehc" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="https://www.instagram.com/bibliotecacehcuerj/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="https://www.facebook.com/bibliotecacehcuerj/" target="_blank" rel="noopener">Facebook<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="http://bibliotecacehcuerj.blogspot.com/" target="_blank" rel="noopener">Blog<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="https://twitter.com/bibliotecacehc" target="_blank" rel="noopener">X / Twitter<span class="sr-only"> (abre em nova aba)</span></a>
           </div>
         </div>
       </div>
@@ -688,9 +718,9 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-note">Biblioteca CEH/C — Prof. Paulo Christiano Mainhard · parte da <a href="https://www.rsirius.uerj.br/" target="_blank" rel="noopener" style="text-decoration:underline;">Rede Sirius</a>, sistema de bibliotecas da UERJ.</div>
+    <div class="foot-note">Biblioteca CEH/C — Prof. Paulo Christiano Mainhard · parte da <a href="https://www.rsirius.uerj.br/" target="_blank" rel="noopener" style="text-decoration:underline;">Rede Sirius<span class="sr-only"> (abre em nova aba)</span></a>, sistema de bibliotecas da UERJ.</div>
     <div class="foot-links">
-      <a href="https://www.rsirius.uerj.br/bibliotecas/humanidades/ceh-c" target="_blank" rel="noopener">Página na Rede Sirius</a>
+      <a href="https://www.rsirius.uerj.br/bibliotecas/humanidades/ceh-c" target="_blank" rel="noopener">Página na Rede Sirius<span class="sr-only"> (abre em nova aba)</span></a>
       <a href="#topo">Voltar ao topo</a>
     </div>
   </div>
@@ -699,19 +729,28 @@
 <script>
   const menuBtn = document.getElementById('menuBtn');
   const nav = document.getElementById('primaryNav');
-  menuBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
   });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
 </script>
 
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 <script>
-  new window.VLibras.Widget('https://vlibras.gov.br/app');
+  window.addEventListener('load', function () {
+    if (window.VLibras) {
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    }
+  });
 </script>
 
 </body>
